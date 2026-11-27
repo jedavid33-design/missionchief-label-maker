@@ -30,10 +30,38 @@ icons for MissionChief, matching Julie's existing label set pixel-for-pixel.
 - Remembers your last selections on the device. No accounts, no uploads,
   no API keys, no running costs — everything renders in the browser.
 
+## Station Map
+
+A Leaflet + OpenStreetMap planning map, centered on Delray Beach, seeded
+with every fire and police station in Palm Beach County from OpenStreetMap
+(117 fire, 50 police; fetched Nov 27, 2026). EMS has no standalone stations
+in the data — add them by hand or use "Add EMS station here" on any station
+to co-locate one.
+
+- Each station is **Available**, **Planned**, or **Built** (✓ badge), shown
+  on department-colored markers: fire red, EMS teal, police yellow.
+- Station details hold the real-world name and address plus Julie's game
+  name/number, vehicle bays, assigned vehicles and notes — all autosaved
+  in the browser, keyed by station id so seed refreshes keep her progress.
+- "Generate vehicle label" (per station or per assigned vehicle) jumps to
+  the label maker with department, station number and vehicle filled in.
+- Planning tools: department/status filters, hide-built, nearest-unbuilt
+  with distance, a planned construction queue sorted by proximity, a
+  searchable checklist view, and per-department dashboard counts.
+- **Export / Import backup** (JSON) moves all progress between devices.
+- Adding more geography later = adding entries to `stations-data.js`
+  (same fields); no code changes needed.
+
+Map data © OpenStreetMap contributors (ODbL). Tiles per the OSM tile usage
+policy; Leaflet 1.9.4 via CDN. The map tracks in-game construction only —
+no connection to any real emergency dispatch system.
+
 ## Files
 
-- `index.html`, `style.css` — the page
+- `index.html`, `style.css`, `map.css` — the page
 - `config.js` — every color, size, preset and icon definition in one place
 - `lib.js` — label text rules, filenames, and the ZIP writer
 - `app.js` — canvas rendering and UI
+- `map.js` — the Station Map module
+- `stations-data.js` — station seed geography (OpenStreetMap)
 - `fonts/` — the bundled label font (SIL Open Font License 1.1)
