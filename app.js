@@ -319,10 +319,47 @@ function setMode(mode) {
   state.mode = mode;
   $("modeLabels").classList.toggle("active", mode === "labels");
   $("modeIcons").classList.toggle("active", mode === "icons");
+  $("modeMap").classList.toggle("active", mode === "map");
   $("labelPanel").classList.toggle("hidden", mode !== "labels");
   $("iconPanel").classList.toggle("hidden", mode !== "icons");
+  $("mapPanel").classList.toggle("hidden", mode !== "map");
+  $("batchCard").classList.toggle("hidden", mode === "map");
   savePrefs();
+  if (typeof window.mclmOnModeChange === "function") window.mclmOnModeChange(mode);
 }
+
+/* Called by the Station Map: jump to the label generator with the station's
+   department, game number and (optionally) a vehicle pre-filled. */
+window.mclmGoToLabel = function ({ dept, station, type, unit }) {
+  if (dept && CONFIG.departments[dept]) {
+    state.dept = dept;
+    buildDeptTabs();
+  }
+  if (type) {
+    if (CONFIG.departments[state.dept].vehicles.includes(type)) {
+      state.vehicle = type;
+    } else {
+      state.vehicle = "__custom";
+      state.customType = type;
+      $("customType").value = type;
+    }
+    buildVehicleSelect();
+  }
+  if (station !== undefined && station !== null && station !== "") {
+    state.station = String(station);
+    $("station").value = state.station;
+  }
+  if (unit !== undefined && unit !== null) {
+    state.unit = String(unit);
+    $("unit").value = state.unit;
+  }
+  state.customText = "";
+  $("customText").value = "";
+  setMode("labels");
+  savePrefs();
+  refreshLabelPreview();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 function bump(field, dir) {
   const n = parseInt(state[field], 10);
@@ -345,11 +382,12 @@ async function init() {
 
   buildDeptTabs();
   buildVehicleSelect();
-  setMode(state.mode === "icons" ? "icons" : "labels");
+  setMode(["icons", "map"].includes(state.mode) ? state.mode : "labels");
   renderBatch();
 
   $("modeLabels").addEventListener("click", () => setMode("labels"));
   $("modeIcons").addEventListener("click", () => setMode("icons"));
+  $("modeMap").addEventListener("click", () => setMode("map"));
 
   $("vehicleSelect").addEventListener("change", (e) => {
     state.vehicle = e.target.value;
