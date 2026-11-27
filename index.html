@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MissionChief Label Maker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>🚒 MissionChief Label Maker</h1></header>
+<main>
+  <div class="segmented">
+    <button id="modeLabels" class="seg active" type="button">Vehicle Labels</button>
+    <button id="modeIcons" class="seg" type="button">Station Icons</button>
+  </div>
+
+  <section id="labelPanel" class="card">
+    <div class="dept-tabs" id="deptTabs"></div>
+
+    <label class="field">Vehicle type
+      <select id="vehicleSelect"></select>
+    </label>
+    <label class="field hidden" id="customTypeWrap">Custom vehicle type
+      <input id="customType" type="text" placeholder="e.g. Quint" autocomplete="off">
+    </label>
+
+    <div class="row">
+      <div class="field grow">Station number
+        <div class="stepper">
+          <button type="button" class="step" data-target="station" data-dir="-1" aria-label="Station down">−</button>
+          <input id="station" type="text" inputmode="numeric" autocomplete="off">
+          <button type="button" class="step" data-target="station" data-dir="1" aria-label="Station up">+</button>
+        </div>
+      </div>
+      <div class="field grow">Unit number <span class="opt">(optional)</span>
+        <div class="stepper">
+          <button type="button" class="step" data-target="unit" data-dir="-1" aria-label="Unit down">−</button>
+          <input id="unit" type="text" inputmode="numeric" autocomplete="off">
+          <button type="button" class="step" data-target="unit" data-dir="1" aria-label="Unit up">+</button>
+        </div>
+      </div>
+    </div>
+
+    <label class="field">Custom label text <span class="opt">(optional override)</span>
+      <input id="customText" type="text" placeholder="Leave blank to build from the fields above" autocomplete="off">
+    </label>
+
+    <div class="preview-box">
+      <div class="preview-big-wrap"><img id="previewBig" alt="Enlarged preview of the label"></div>
+      <div class="preview-meta">
+        <span class="actual-wrap"><img id="previewActual" alt="Actual size preview"></span>
+        <span id="dims" class="dims"></span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button id="downloadBtn" class="primary" type="button">⬇ Download PNG</button>
+      <button id="addBtn" type="button">Add to batch</button>
+      <button id="nextBtn" type="button">Add + next unit</button>
+    </div>
+
+    <details class="seq">
+      <summary>Sequential units — e.g. Engine 5-1 through 5-4</summary>
+      <div class="row seq-row">
+        <label class="field grow">From unit
+          <input id="seqFrom" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+        <label class="field grow">To unit
+          <input id="seqTo" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+      </div>
+      <button id="seqBtn" type="button" class="wide">Add sequence to batch</button>
+    </details>
+  </section>
+
+  <section id="iconPanel" class="card hidden">
+    <div class="building-grid" id="buildingGrid"></div>
+    <div class="preview-box">
+      <div class="preview-big-wrap"><img id="iconPreviewBig" alt="Enlarged preview of the icon"></div>
+      <div class="preview-meta">
+        <span class="actual-wrap"><img id="iconPreviewActual" alt="Actual size preview"></span>
+        <span class="dims">18 × 18 px</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button id="iconDownloadBtn" class="primary" type="button">⬇ Download PNG</button>
+      <button id="iconAddBtn" type="button">Add to batch</button>
+    </div>
+  </section>
+
+  <section class="card" id="batchCard">
+    <h2>Batch <span id="batchCount" class="opt"></span></h2>
+    <div id="batchList" class="batch-list"><p class="empty-note" id="batchEmpty">Nothing queued yet. Make a label and tap “Add to batch”.</p></div>
+    <div class="btn-row">
+      <button id="zipBtn" class="primary" type="button">⬇ Download ZIP</button>
+      <button id="clearBtn" type="button">Clear batch</button>
+    </div>
+  </section>
+
+  <p class="foot">Labels are always 18px tall in the same 12px bold lettering — the width grows to fit the words, the letters never shrink. Icons are 18×18px. Everything is made right on this page: no uploads, no accounts, no cost.</p>
+</main>
+<script src="config.js"></script>
+<script src="lib.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
