@@ -31,7 +31,7 @@ const CONFIG = {
   icon: {
     size: 18,          // px, square
     fontPx: 13,
-    borderWidth: 3,    // for "border" style icons
+    borderWidth: 1.5,  // for "border" style icons (halved Nov 28, 2026 at Julie's request)
     inset: 2,          // white inset square for "filled" style icons
     fontFamily: "LabelSans",
     fontWeight: "700",
